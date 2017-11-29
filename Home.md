@@ -127,8 +127,6 @@ Double click on the project and then drag in a new HFSM component.
 
 In addition to editing the HFSM through webgme, the HFSMViz can also be used. Open an HFSM and click on the HFSMViz on the left side of the screen to use this mode.
 
-![Accessing HFSMViz](./images/accessing_hfsmViz.gif)
-
 Components can be dragged into the visualizer just like in webgme, with addditional operations accessible via the right-click context menu
 
 ![Creating and editing an HFSM](./images/hfsmEditing.gif)
