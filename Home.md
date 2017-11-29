@@ -373,10 +373,10 @@ Finished
 Example HFSMs included in the [Samples Seed](./src/seeds/samples.webgmex):
 
 *Simple*:
-![Simple State Machine](./images/simple.gif)
+![Simple State Machine](./images/simple.png)
 
 *Medium*:
-![Medium State Machine](./images/medium.gif)
+![Medium State Machine](./images/medium.png)
 
 *Complex*:
-![Complex State Machine](./images/complex.gif)
+![Complex State Machine](./images/complex.png)
