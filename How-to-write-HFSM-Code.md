@@ -30,34 +30,6 @@ When you generate code for the HFSM using the `SoftwareGenerator` plugin, you ca
 Generally, you will want to execute the HFSM following this pattern:
 
 ```c++
-void handleAllEvents() {
-#if DEBUG_OUTPUT
-  std::cout << eventFactory->toString() << std::endl;
-#endif
-  StateMachine::Event* e = eventFactory->getNextEvent();
-  while (e != nullptr) {
-    bool handled = {{{sanitizedName}}}_root->handleEvent( e );
-    if (handled) {
-#if DEBUG_OUTPUT
-      std::cout << "Handled " << StateMachine::Event::toString( e ) << std::endl;
-#else
-      std::cout << "Handled event." << std::endl;
-#endif
-    }
-    else {
-#if DEBUG_OUTPUT
-      std::cout << "Did not handle " << StateMachine::Event::toString( e ) << std::endl;
-#else
-      std::cout << "Did not handle event." << std::endl;
-#endif
-    }
-    e = eventFactory->getNextEvent();
-#if DEBUG_OUTPUT
-    std::cout << eventFactory->toString() << std::endl;
-#endif
-  }
-}
-
 int main( int argc, char** argv ) {
   // initialize the HFSM
   {{{sanitizedName}}}_root->initialize();
