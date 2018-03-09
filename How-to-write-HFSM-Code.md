@@ -39,12 +39,20 @@ int main( int argc, char** argv ) {
     // e.g. using 
     eventFactory->spawnEvent( StateMachine::Event::Type::Start );
     // where Start is the event name from the model
+    // NOTE: the event is allocated on the HEAP with using "new"
 
     // then execute the state machine
     StateMachine::Event* e = eventFactory->getNextEvent();
     while (e != nullptr) {
+
+      // tell the HFSM to handle the event
       bool handled = {{{sanitizedName}}}_root->handleEvent( e );
+
+      // the event factory allocated the event when it was spawned, but does not own the event
+      // so we must tell the event factory that we are done with the event so that it can delete it!
       eventFactory->consumeEvent( e );
+
+      // now see if there are any other events (might have been generated within the HFSM)
       e = eventFactory->getNextEvent();
     }
   } 
