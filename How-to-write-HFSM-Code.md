@@ -44,6 +44,7 @@ int main( int argc, char** argv ) {
     StateMachine::Event* e = eventFactory->getNextEvent();
     while (e != nullptr) {
       bool handled = {{{sanitizedName}}}_root->handleEvent( e );
+      eventFactory->consumeEvent( e );
       e = eventFactory->getNextEvent();
     }
   } 
