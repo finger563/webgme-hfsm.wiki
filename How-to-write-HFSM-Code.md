@@ -59,6 +59,8 @@ int main( int argc, char** argv ) {
 }
 ```
 
+### ROS
+
 If you use the tick event and want to use the periodicity, you might structure your event handling like so (this is how [ROSMOD](http://github.com/rosmod/webgme-rosmod) generates the HFSM into a `ros::Timer` with a dynamic frequency):
 
 ```c++
@@ -82,6 +84,76 @@ if (!<%- hfsm.sanitizedName %>_root->hasStopped()) {
   <%- hfsm.sanitizedName %>_HFSM_timer.setPeriod( newPeriod );
   <%- hfsm.sanitizedName %>_HFSM_timer.start();
 }
+```
+
+### FreeRTOS
+
+If you're using FreeRTOS, here is an example of how you might want to integrate the HFSM generated code as a `Timer` on your system:
+
+```c++
+#include "ekelem_state_machine_Events.hpp"
+#include "ekelem_state_machine_GeneratedStates.hpp"
+
+#include <string>
+#include <iostream>
+
+#define MS_TO_TICKS( xTimeInMs ) (uint32_t)( ( ( TickType_t ) xTimeInMs * configTICK_RATE_HZ ) / ( TickType_t ) 1000 )
+
+void TimerFunction( TimerHandle_t xTimer ) {
+
+  StateMachine::Event* e = eventFactory->getNextEvent();
+
+  // handle all events that were generated from the system while we slept
+  while (e != nullptr) {
+    bool handled = ekelem_state_machine_root->handleEvent( e );
+    // free the memory that was allocated during "spawnEvent"
+    eventFactory->consumeEvent( e );
+    e = eventFactory->getNextEvent();
+  }
+
+  // tick the state machine
+  ekelem_state_machine_root->tick();
+
+  // handle all events that were generated from the tick event
+  while (e != nullptr) {
+    bool handled = ekelem_state_machine_root->handleEvent( e );
+    // free the memory that was allocated during "spawnEvent"
+    eventFactory->consumeEvent( e );
+    e = eventFactory->getNextEvent();
+  }
+
+  if ( ekelem_state_machine_root->hasStopped() ) {
+    // the HFSM has reached the top-level END STATE, so we should stop!
+    xTimerStop( xTimer, 0 ); // block ticks of 0
+  } else {
+    // we're still running the HFSM, update the timer period accordingly
+    double newTimerPeriod = ekelem_state_machine_root->getActiveLeaf()->getTimerPeriod();
+
+    // change the period of the timer if we're changing states
+    xTimerChangePeriod( xTimer,
+			MS_TO_TICKS( newTimerPeriod ),
+			100);  // block for up to 100 ticks
+  }
+}
+
+int main( int argc, char** argv ) {
+
+  // initialize the HFSM
+  ekelem_state_machine_root->initialize();
+  
+  double newTimerPeriod = ekelem_state_machine_root->getActiveLeaf()->getTimerPeriod();
+
+  // set up timer / task to run the HFSM according to freeRTOS
+  xTimerCreate
+    ("ekelem_state_machine_timerFunction", // name of the timer (should be short)
+     MS_TO_TICKS( newTimerPriod ), // period of the timer in ticks
+     pdTRUE, // auto-reload the timer function
+     ( void * ) 0, // id of the timer (passed to the callback function)
+     TimerFunction // function the timer runs
+     );
+  
+  return 0;
+};
 ```
 
 ## Debugging
