@@ -32,6 +32,7 @@ A public server running this project can be accessed at:
   * Events
   * Internal Transitions
   * External Transitions
+  * Local Transitions
   * Choice Pseudostates
   * Deep History Pseudostates
   * Shallow History Pseudostates
