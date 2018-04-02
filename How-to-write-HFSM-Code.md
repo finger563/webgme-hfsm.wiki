@@ -156,6 +156,118 @@ int main( int argc, char** argv ) {
 };
 ```
 
+### ESP32 with FreeRTOS
+
+If you want to use it with a build system such as for the [ESP32 running FreeRTOS](http://esp-idf.readthedocs.io/en/latest/), here is an example of how you might want to integrate the HFSM generated code as a `Timer` on your system (the HFSM is called **Example hfsm**):
+
+You would probably want to make your HFSM a `component`, with the directory structure of:
+
+```bash
+components
+├── Example_hfsm
+│   ├── component.mk
+│   ├── Example_hfsm_GeneratedStates.cpp
+│   └── include
+│       ├── DeepHistoryState.hpp
+│       ├── Example_hfsm_Events.hpp
+│       ├── Example_hfsm_GeneratedStates.hpp
+│       ├── ShallowHistoryState.hpp
+│       └── StateBase.hpp
+.
+.
+.
+```
+
+And then you might want to create a `Timer` for this HFSM in another component, in this case the **HFSM_Timer** component:
+
+```bash
+components
+├── HFSM_Timer
+│   ├── component.mk
+│   ├── HFSM_Timer.cpp
+│   └── include
+│       └── HFSM_Timer.hpp
+.
+.
+.
+```
+
+#### HFSM_Timer.hpp
+```c++
+#ifndef __HFSM_Timer__INCLUDE_GUARD
+#define __HFSM_Timer__INCLUDE_GUARD
+
+#include "freertos/timers.h"
+
+void HFSM_Timer_init( void );
+
+#endif // __HFSM_Timer__INCLUDE_GUARD
+```
+
+#### HFSM_Timer.cpp
+```c++
+#include "Example_hfsm_Events.hpp"
+#include "Example_hfsm_GeneratedStates.hpp"
+
+#define MS_TO_TICKS( xTimeInMs ) (uint32_t)( ( ( TickType_t ) xTimeInMs * configTICK_RATE_HZ ) / ( TickType_t ) 1000 )
+
+void TimerFunction( TimerHandle_t xTimer ) {
+
+  StateMachine::Event* e = eventFactory->getNextEvent();
+
+  // handle all events that were generated from the system while we slept
+  while (e != nullptr) {
+    bool handled = Example_hfsm_root->handleEvent( e );
+    // free the memory that was allocated during "spawnEvent"
+    eventFactory->consumeEvent( e );
+    e = eventFactory->getNextEvent();
+  }
+
+  // tick the state machine
+  Example_hfsm_root->tick();
+
+  // handle all events that were generated from the tick event
+  while (e != nullptr) {
+    bool handled = Example_hfsm_root->handleEvent( e );
+    // free the memory that was allocated during "spawnEvent"
+    eventFactory->consumeEvent( e );
+    e = eventFactory->getNextEvent();
+  }
+
+  if ( Example_hfsm_root->hasStopped() ) {
+    // the HFSM has reached the top-level END STATE, so we should stop!
+    xTimerStop( xTimer, 0 ); // block ticks of 0
+  } else {
+    // we're still running the HFSM, update the timer period accordingly
+    double newTimerPeriod = Example_hfsm_root->getActiveLeaf()->getTimerPeriod();
+
+    // change the period of the timer if we're changing states
+    xTimerChangePeriod( xTimer,
+			MS_TO_TICKS( newTimerPeriod ),
+			100);  // block for up to 100 ticks
+  }
+}
+
+void HFSM_Timer_init( void ) {
+
+  // initialize the HFSM
+  Example_hfsm_root->initialize();
+  
+  double newTimerPeriod = Example_hfsm_root->getActiveLeaf()->getTimerPeriod();
+
+  // set up timer / task to run the HFSM according to freeRTOS
+  xTimerCreate
+    ("Example_hfsm_timerFunction", // name of the timer (should be short)
+     MS_TO_TICKS( newTimerPriod ), // period of the timer in ticks
+     pdTRUE, // auto-reload the timer function
+     ( void * ) 0, // id of the timer (passed to the callback function)
+     TimerFunction // function the timer runs
+     );
+}
+```
+
+And then finally in your `main.cpp` you would want to simply include the `HFSM_Timer.hpp` and call `HFSM_Timer_init();` in your `app_main`.
+
 ## Debugging
 
 By default, debugging is turned off on the HFSM, but if you want the HFSM to output the events that it handles, the transitions that it takes, the guard conditions that evaluate to true, the states it transitions through, and the actions it takes you can add this to your code (or to the test bench code)
