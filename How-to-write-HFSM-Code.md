@@ -1,3 +1,16 @@
+## Table of Contents
+
+- [Attribute descriptions](#attribute-descriptions)
+- [Declaring / Defining / Using HFSM-wide members](#declaring---defining---using-hfsm-wide-members)
+- [Integrating HFSM generated code into your own codebase](#integrating-hfsm-generated-code-into-your-own-codebase)
+  * [ROS](#ros)
+  * [FreeRTOS](#freertos)
+  * [ESP32 with FreeRTOS](#esp32-with-freertos)
+    + [HFSM_Timer.hpp](#hfsm-timerhpp)
+    + [HFSM_Timer.cpp](#hfsm-timercpp)
+- [Debugging](#debugging)
+- [How the generated code is structured](#how-the-generated-code-is-structured)
+
 ## Attribute descriptions
 
 * `State Machine`
