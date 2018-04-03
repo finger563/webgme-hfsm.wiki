@@ -4,6 +4,7 @@
   * Events
   * Internal Transitions
   * External Transitions
+  * Local Transitions
   * Choice Pseudostates
   * Deep History Pseudostates
   * Shallow History Pseudostates
