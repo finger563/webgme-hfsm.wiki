@@ -110,6 +110,10 @@ If you're using FreeRTOS, here is an example of how you might want to integrate 
 #include <string>
 #include <iostream>
 
+#include "sdkconfig.h"
+#include "freertos/FreeRTOS.h"
+#include "freertos/timers.h"
+
 #define MS_TO_TICKS( xTimeInMs ) (uint32_t)( ( ( TickType_t ) xTimeInMs * configTICK_RATE_HZ ) / ( TickType_t ) 1000 )
 
 void TimerFunction( TimerHandle_t xTimer ) {
@@ -159,7 +163,7 @@ int main( int argc, char** argv ) {
   // set up timer / task to run the HFSM according to freeRTOS
   xTimerCreate
     ("Example_hfsm_timerFunction", // name of the timer (should be short)
-     MS_TO_TICKS( newTimerPriod ), // period of the timer in ticks
+     MS_TO_TICKS( newTimerPeriod ), // period of the timer in ticks
      pdTRUE, // auto-reload the timer function
      ( void * ) 0, // id of the timer (passed to the callback function)
      TimerFunction // function the timer runs
@@ -210,6 +214,8 @@ components
 #ifndef __HFSM_Timer__INCLUDE_GUARD
 #define __HFSM_Timer__INCLUDE_GUARD
 
+#include "sdkconfig.h"
+#include "freertos/FreeRTOS.h"
 #include "freertos/timers.h"
 
 void HFSM_Timer_init( void );
@@ -221,6 +227,8 @@ void HFSM_Timer_init( void );
 ```c++
 #include "Example_hfsm_Events.hpp"
 #include "Example_hfsm_GeneratedStates.hpp"
+
+#include "HFSM_Timer.hpp"
 
 #define MS_TO_TICKS( xTimeInMs ) (uint32_t)( ( ( TickType_t ) xTimeInMs * configTICK_RATE_HZ ) / ( TickType_t ) 1000 )
 
@@ -271,7 +279,7 @@ void HFSM_Timer_init( void ) {
   // set up timer / task to run the HFSM according to freeRTOS
   xTimerCreate
     ("Example_hfsm_timerFunction", // name of the timer (should be short)
-     MS_TO_TICKS( newTimerPriod ), // period of the timer in ticks
+     MS_TO_TICKS( newTimerPeriod ), // period of the timer in ticks
      pdTRUE, // auto-reload the timer function
      ( void * ) 0, // id of the timer (passed to the callback function)
      TimerFunction // function the timer runs
