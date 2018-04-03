@@ -6,8 +6,8 @@
   * [ROS](#ros)
   * [FreeRTOS](#freertos)
   * [ESP32 with FreeRTOS](#esp32-with-freertos)
-    + [HFSM_Timer.hpp](#hfsm-timer\.hpp)
-    + [HFSM_Timer.cpp](#hfsm-timer\.cpp)
+    + [HFSM_Timer.hpp](#hfsm-timer.hpp)
+    + [HFSM_Timer.cpp](#hfsm-timer.cpp)
 - [Debugging](#debugging)
 - [How the generated code is structured](#how-the-generated-code-is-structured)
 
