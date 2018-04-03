@@ -1,3 +1,5 @@
+This page is intended as a simple process documentation - for in depth discussions about how to write code for the HFSM and how to add the generated HFSM code to your own project please see [How to Write HFSM Code](https://github.com/finger563/webgme-hfsm/wiki/How-to-write-HFSM-Code)
+
 1. Make HFSM as normal, using the HFSM Visualizer
 2. Mark set `isComplete` to `false` for any states that do not have functional code
 
