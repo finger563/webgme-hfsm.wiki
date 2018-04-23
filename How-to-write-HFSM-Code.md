@@ -292,9 +292,9 @@ void HFSM_Timer_init( void ) {
 
   // now start the timer
   if (xTimerStart( xTimers[0], 0) != pdPASS) {
-#ifdef DEBUG_OUTPUT
+    #ifdef DEBUG_OUTPUT
     std::cout << "Timer Start Fail!" << std::endl;
-#endif
+    #endif
   }
 }
 ```
