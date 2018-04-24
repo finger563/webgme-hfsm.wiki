@@ -114,6 +114,11 @@ If you're using FreeRTOS, here is an example of how you might want to integrate 
 #include "freertos/FreeRTOS.h"
 #include "freertos/timers.h"
 
+#define NUM_TIMERS 1
+
+/* An Array to hold handles to the created timers */
+TimerHandle_t xTimers[ NUM_TIMERS ];
+
 #define MS_TO_TICKS( xTimeInMs ) (uint32_t)( ( ( TickType_t ) xTimeInMs * configTICK_RATE_HZ ) / ( TickType_t ) 1000 )
 
 void TimerFunction( TimerHandle_t xTimer ) {
@@ -161,13 +166,20 @@ int main( int argc, char** argv ) {
   double newTimerPeriod = Example_hfsm_root->getActiveLeaf()->getTimerPeriod();
 
   // set up timer / task to run the HFSM according to freeRTOS
-  xTimerCreate
+  xTimers[0]  = xTimerCreate
     ("Example_hfsm_timerFunction", // name of the timer (should be short)
      MS_TO_TICKS( newTimerPeriod ), // period of the timer in ticks
      pdTRUE, // auto-reload the timer function
      ( void * ) 0, // id of the timer (passed to the callback function)
      TimerFunction // function the timer runs
      );
+
+  // now start the timer
+  if (xTimerStart( xTimers[0], 0) != pdPASS) {
+    #ifdef DEBUG_OUTPUT
+    std::cout << "Timer Start Fail!" << std::endl;
+    #endif
+  }
   
   return 0;
 };
