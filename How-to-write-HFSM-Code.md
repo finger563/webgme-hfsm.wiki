@@ -10,6 +10,9 @@
     + [HFSM_Timer.cpp](#hfsm_timercpp)
 - [Debugging](#debugging)
 - [How the generated code is structured](#how-the-generated-code-is-structured)
+  * [Example Generated Event Class for Complex Example](#example-event-class-generated-from-the-complex-sample)
+  * [Example Generated State Header for Complex Example](#example-generated-state-header-for-complex-sample)
+  * [Example Generated State Source for Complex Example](#example-generated-state-source-for-complex-sample)
 
 ## Attribute descriptions
 
