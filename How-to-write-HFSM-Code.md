@@ -341,7 +341,9 @@ STATE TRANSITION: Complex::State_1->Complex::State3::ChildState
 
 ## How the generated code is structured
 
-
+To see example generated code in its entirety (including the static files and build files), you can look at:
+- [Medium HFSM Generated Code zipfile](https://github.com/finger563/webgme-hfsm/blob/master/guest%2BSamples%2Bmaster%2BMedium_generatedCode.zip)
+- [Complex HFSM Generated Code zipfile](https://github.com/finger563/webgme-hfsm/blob/master/guest%2BSamples%2Bmaster%2BComplex_generatedCode.zip)
 
 ### Example Event Class Generated from the `Complex` Sample
 
