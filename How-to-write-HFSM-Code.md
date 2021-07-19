@@ -1,3 +1,5 @@
+NOTE: as of https://github.com/finger563/webgme-hfsm/pull/133 the examples for generated code in this page are out of date!
+
 ## Table of Contents
 
 - [Attribute descriptions](#attribute-descriptions)
