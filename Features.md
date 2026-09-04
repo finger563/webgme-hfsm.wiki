@@ -1,30 +1,17 @@
-* Complete modeling of State Machines following the UML specification
-  including:
-  * States with Hierarchy
-  * Events
-  * Internal Transitions
-  * External Transitions
-  * Local Transitions
-  * Choice Pseudostates
-  * Deep History Pseudostates
-  * Shallow History Pseudostates
-  * Initial States
-  * End States
-* **Interactive model creation**
-  * Positions of states are saved
-  * Code can be edited directly in the model
-  * Simulator automatically updates as model changes
-  * Can use multi-select to move groups of states or to edit attributes of multiple objects (e.g. transition events)
-  * Can auto-select all transitions by `Event`
-  * Can zoom / pan the model to focus on a specific context
-* In-model **interactive simulation** of the HFSM
-  * Highlighting of execution pathways during event handling
-  * Can disable / enable transitions
-  * User can select which guards are true when transitions have guards
-  * Currently active state tree branch shown including all event actions
-  * Simulator informs the user if the model is not well formed
-* In-model **collaborative code attribute editing** for the HFSM (using [the CodeEditor](https://github.com/finger563/webgme-codeeditor))
-* Model transformation plugin to produce executable **C++** code from
-  the HFSM (*with more languages coming soon*!)
-  * Disabled transitions are not generated
-  * Model is checked before being generated
+This page used to be a copy of the feature list in the README, and it
+went stale — it predates typed event payloads, the browser
+playground, visual diffs, the command line, and the simulator's
+variable and payload panels.
+
+Rather than keep two copies in step, the list lives in one place:
+
+### ▶ [Features, in the README](https://github.com/finger563/webgme-hfsm#features)
+
+And, for the parts with detail worth more than a bullet:
+
+- [docs/PLAYGROUND.md](https://github.com/finger563/webgme-hfsm/blob/main/docs/PLAYGROUND.md)
+  — editing, simulating and comparing machines in the browser
+- [docs/SEMANTICS.md](https://github.com/finger563/webgme-hfsm/blob/main/docs/SEMANTICS.md)
+  — what actually happens when an event is handled
+- [docs/CLI.md](https://github.com/finger563/webgme-hfsm/blob/main/docs/CLI.md)
+  — `hfsm-gen` and `hfsm-diff`
